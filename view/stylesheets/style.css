@@ -1,19 +1,63 @@
+
+:root {
+    --black: #111111;
+    --dark: #2b2b2b;
+    --dark-soft: #333333;
+    --hover-dark: #3a3a3a;
+    --surface: #f2f2f3;
+    --border: #d4d4d8;
+    --text: #1c1c1e;
+    --muted: #6b6b70;
+    --success: #2f9e44;
+    --success-hover: #278a3b;
+    --danger: #b3261e;
+    --danger-hover: #8f1e18;
+    --radius: 10px;
+    --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.10);
+    --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+
 body {
-    height: 100vh;
+    margin: 0;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--text);
 }
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: auto;
+    padding-bottom: 20px;
+}
+
 
 header {
     display: flex;
     align-items: center;
-    background-color: black;
-    padding: 10px 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+    background-color: var(--black);
+    padding: 12px 24px;
+    box-shadow: var(--shadow-sm);
 }
 
 .logo {
     color: white;
     font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
     margin: 0;
 }
 
@@ -23,38 +67,29 @@ header {
     margin-left: 20px;
 }
 
-#usernameInput:invalid {
-    border: 3px solid red;
-    transition: border 0.5s ease;
-    color: white;
-}
-
-#passwordInput:valid {
-    border: 3px solid green;
-    transition: border 0.5s ease;
-    color: black;
-}
-
 .nav a,
 #login,
 #logout {
+    font: inherit;
     color: white;
     text-decoration: none;
-    border: 1px solid white;
-    padding: 4px 10px;
-    background-color: black;
-    border-radius: 3px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    padding: 6px 14px;
+    background-color: var(--black);
+    border-radius: 6px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .nav a:hover,
 #login:hover,
 #logout:hover {
-    background-color: #333333;
+    background-color: var(--hover-dark);
+    border-color: white;
     cursor: pointer;
 }
 
 .user-menu {
-    margin-left: 15px;
+    margin-left: auto;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -65,13 +100,6 @@ header {
     height: 40px;
 }
 
-main {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: auto;
-}
 
 .logged-in {
     align-items: center;
@@ -81,108 +109,134 @@ main {
 }
 
 .Willkommensgruss {
-    color: #000000;
+    color: var(--text);
     font-size: 40px;
     text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 2px;
 }
 
 .Hinweis {
-    color: #000000;
+    color: var(--text);
     font-size: 20px;
-    font-family: Arial, sans-serif;
-
 }
 
 #login-button {
-    background-color: #000000;
-    padding: 20px 30px;
+    background-color: var(--black);
+    padding: 18px 30px;
     color: white;
-    border-radius: 5px;
+    border-radius: 8px;
     font-size: 20px;
-    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--shadow-sm);
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 #login-button:hover {
-    background-color: #333333;
+    background-color: var(--dark-soft);
+    box-shadow: var(--shadow-md);
     cursor: pointer;
+}
+
+#logged-in-site {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 40px;
+    width: 100%;
+    padding: 20px;
+}
+
+.WelcomeSign {
+    flex: 1;
+    text-align: center;
+    margin: 0;
+    display: flex;
+    font-size: 50px;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
 }
 
 
 footer {
-    background-color: black;
+    background-color: var(--black);
     color: white;
     text-align: center;
-    padding: 10px 0;
-    margin-top: 20px;
+    padding: 12px 0;
+    margin-top: auto;
     font-size: 14px;
-    font-family: Arial, sans-serif;
     width: 100%;
-
 }
 
-.Login-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background-color: #333333;
-    height: 50vh;
-    width: 50vh;
-    margin: 20px 20px;
-}
 
 .main-login {
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 80vh;
+    padding: 20px;
 }
 
 .Login-container {
-    background-color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--dark-soft);
+    width: 100%;
+    max-width: 380px;
     padding: 30px;
     border-radius: 20px;
+    box-shadow: var(--shadow-md);
 }
 
 .Login-container form {
     display: flex;
     flex-direction: column;
     gap: 15px;
-    padding: 20px;
+    padding: 10px;
+    width: 100%;
 }
 
 .Login-container input {
-    width: 220px;
-    padding: 10px;
-    border: 1px solid white;
-    border-radius: 5px;
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 15px;
+    background-color: white;
+    color: var(--text);
+    border: 3px solid transparent;
+    border-radius: 6px;
+    outline: none;
+    transition: border-color 0.5s ease, box-shadow 0.2s ease;
+}
+
+.Login-container input:focus {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
 }
 
 .Login-container input:invalid {
-    border: 3px solid red;
-    transition: background-color 0.5s ease;
-    color: white;
+    border-color: red;
 }
 
 .Login-container input:valid {
-    border: 3px solid green;
-    transition: background-color 0.5s ease;
-    color: white;
+    border-color: green;
 }
-
-
 
 #Anmelden-button {
     background-color: #90EE90;
     border: none;
-    padding: 10px;
-    border-radius: 5px;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
     cursor: pointer;
+    transition: background-color 0.2s ease;
 }
 
 #Anmelden-button:hover {
     background-color: #7dd87d;
 }
+
 
 .main-products {
     display: flex;
@@ -192,80 +246,84 @@ footer {
 
 #product-container {
     display: grid;
-    grid-template-columns: repeat(3, 60vh);
-    gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
     padding: 10px;
     margin: 20px;
     width: 100%;
-    height: 100%;
-
 }
 
 .product-card {
     display: flex;
     flex-direction: column;
-    background-color: #57555500;
-    border: 1px solid #ababab;
+    background-color: white;
+    border: 1px solid var(--border);
     border-radius: 15px;
-    padding: 25px;
-    margin: 20px;
-    gap: 5px;
+    padding: 20px;
+    gap: 6px;
     height: auto;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-
+.product-card:hover {
+    transform: scale(1.03);
+    box-shadow: var(--shadow-md);
+    cursor: pointer;
+}
 
 .product-card .product-image {
     width: 100%;
-    height: 100%;
-    border-radius: 5px;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 8px;
+    margin: 0 0 10px 0;
 }
 
 .product-card .product-name {
-    color: #000000;
-    font-size: 16px;
+    color: var(--text);
+    font-size: 18px;
+    font-weight: 600;
     margin-left: 5px;
-    
 }
 
 .product-card .product-price {
-    color: #000000;
-    font-size: 12px;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
     margin-left: 5px;
 }
 
 .product-card .product-stock {
-    color: #000000;
-    font-size: 12px;
+    color: var(--muted);
+    font-size: 13px;
     margin-left: 5px;
 }
 
-.product-card:hover {
-    transform: scale(1.05);
-    cursor: pointer;
-}
-
-.form-create .form .input:invalid {
-    border: 3px solid red;
-}
 
 .product-detail {
     display: block;
-    width: 700px;
+    width: 100%;
+    max-width: 700px;
     margin: 30px auto;
-    background-color: #a8a8a8;
-    border-radius: 40px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
     padding: 30px;
     position: relative;
+    box-shadow: var(--shadow-md);
 }
 
 .product-image {
     display: block;
-    width: 400px;
-    height: 400px;
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    aspect-ratio: 1 / 1;
     margin: 0 auto 30px auto;
     object-fit: cover;
-    border-radius: 10px;
+    border-radius: var(--radius);
 }
 
 .product-info {
@@ -276,39 +334,47 @@ footer {
     gap: 15px;
 }
 
-
-
-
 .product-description {
     background-color: white;
+    border: 1px solid var(--border);
     min-height: 120px;
     padding: 15px;
     margin-top: 10px;
-    border-radius: 10px;
+    border-radius: var(--radius);
+    line-height: 1.5;
 }
 
-.delete-product {
-    position: absolute;
-    top: 25px;
-    left: 25px;
-    width: 30px;
-    cursor: pointer;
-}
-
+.delete-product,
 .edit-product {
     position: absolute;
     top: 25px;
-    right: 25px;
     width: 30px;
     cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
 }
+
+.delete-product {
+    left: 25px;
+}
+
+.edit-product {
+    right: 25px;
+}
+
+.delete-product:hover,
+.edit-product:hover {
+    transform: scale(1.15);
+    opacity: 0.8;
+}
+
 
 .form-create {
     max-width: 650px;
     margin: 30px auto;
-    background-color: #2b2b2b;
+    background-color: var(--dark);
     padding: 35px;
     border-radius: 20px;
+    box-shadow: var(--shadow-md);
 }
 
 .form-create form {
@@ -321,35 +387,47 @@ footer {
 .form-create form textarea {
     width: 100%;
     padding: 12px 15px;
-    border-radius: 10px;
+    border: 3px solid transparent;
+    border-radius: var(--radius);
     background-color: #ffffff;
     color: #000000;
+    font-family: inherit;
     font-size: 14px;
-    box-sizing: border-box;
     outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.2s ease;
 }
 
+.form-create form input:focus,
+.form-create form textarea:focus {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
+}
 
-#product-description, #product-image {
+.form-create form input:invalid,
+.form-create form textarea:invalid {
+    border-color: red;
+}
+
+#product-description,
+#product-image {
     grid-column: span 2;
 }
 
 #save-Button {
     grid-column: span 2;
     padding: 12px;
-    background-color: #24db2b;
+    background-color: var(--success);
     color: white;
     border: none;
-    border-radius: 10px;
+    border-radius: var(--radius);
     font-weight: bold;
     font-size: 16px;
     cursor: pointer;
     margin-top: 10px;
-
+    transition: background-color 0.2s ease;
 }
 
 #save-Button:hover {
-    background-color: #45a049;
+    background-color: var(--success-hover);
 }
 
 #back-button {
@@ -357,56 +435,46 @@ footer {
     width: 200px;
     margin: 20px auto 0 auto;
     padding: 10px;
-    background-color: #d9534f;
+    background-color: var(--danger);
     color: white;
     border: none;
-    border-radius: 10px;
+    border-radius: var(--radius);
     font-weight: bold;
     cursor: pointer;
     text-align: center;
+    transition: background-color 0.2s ease;
+}
+
+#back-button:hover {
+    background-color: var(--danger-hover);
 }
 
 
-
-#active-dot {
+#active-dot,
+.active-dot {
     display: inline-block;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%
-}
-
-#logged-in-site {
-    display: flex;
-    justify-content: flex-start;
-    align-items: flex-start;
-    gap: 40px;
-    width: 100%;
-}
-
-.WelcomeSign{
-    flex: 1;
-    text-align: center;
-    margin: 0;
-    display: flex;
-    font-size: 50px;
-    justify-content: center;
-    align-items: center;
-    height: 100%;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
 }
 
 .categories-container {
     width: 500px;
-    padding: 10px;
-    margin-left: 0px;
+    max-width: 100%;
+    padding: 16px;
+    margin-left: 0;
     align-self: flex-start;
-    border: 1px solid #cccccc;
-    background-color: #9e9e9e;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background-color: var(--surface);
+    box-shadow: var(--shadow-sm);
 }
 
 .categoryContainerHome {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 4px;
 }
 
 .category-row {
@@ -414,8 +482,18 @@ footer {
     align-items: center;
     justify-content: flex-start;
     gap: 12px;
-    padding: 8px 5px;
-    border-bottom: 1px solid #dddddd;
+    padding: 10px 8px;
+    border-bottom: 1px solid var(--border);
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+}
+
+.category-row:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.category-row:last-child {
+    border-bottom: none;
 }
 
 .categoryName {
@@ -423,15 +501,14 @@ footer {
     flex: 1;
     margin: 0;
     font-size: 16px;
+    font-weight: bold;
+    color: var(--dark-soft);
     text-align: left;
-
 }
 
-.active-dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    display: inline-block;
+.activeLabel {
+    font-weight: bold;
+    color: var(--dark-soft);
 }
 
 .editCategorySymbol,
@@ -439,22 +516,34 @@ footer {
     width: 18px;
     height: 18px;
     cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.2s ease;
 }
+
+.editCategorySymbol:hover,
+.deleteCategorySymbol:hover {
+    transform: scale(1.2);
+    opacity: 0.8;
+}
+
 
 .category-detail {
     display: flex;
     flex-direction: column;
-    width: 450px;
-    background-color: #9e9e9e;
+    width: 100%;
+    max-width: 450px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
     padding: 30px;
     border-radius: 20px;
     gap: 15px;
     align-items: center;
     margin: 20px auto;
+    box-shadow: var(--shadow-md);
 }
 
 .info-box {
     background-color: #ffffff;
+    border: 1px solid var(--border);
     width: 85%;
     padding: 12px 20px;
     border-radius: 8px;
@@ -465,34 +554,19 @@ footer {
     font-size: 16px;
 }
 
-.categoryName, .activeLabel {
-    font-weight: bold;
-    color: #333333;
-}
-
-
-#backToHome {
-    background-color: #9b111e;
-    color: white;
-    border: none;
-    padding: 10px 30px;
-    border-radius: 6px;
-    font-size: 16px;
-    cursor: pointer;
-    display: block;
-    margin: 20px auto;
-}
 
 .form-create-category {
     display: flex;
     flex-direction: column;
-    width: 450px;
-    background-color: #333333;
+    width: 100%;
+    max-width: 450px;
+    background-color: var(--dark-soft);
     padding: 30px;
     border-radius: 20px;
     gap: 15px;
     align-items: center;
     margin: 30px auto;
+    box-shadow: var(--shadow-md);
 }
 
 .form-create-category form {
@@ -505,24 +579,30 @@ footer {
 
 .form-create-category input {
     background-color: #ffffff;
+    color: var(--text);
     width: 85%;
     padding: 12px 20px;
     border-radius: 8px;
-    border: none;
+    border: 3px solid transparent;
     font-size: 16px;
     outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.2s ease;
+}
+
+.form-create-category input:focus {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
 }
 
 .form-create-category input:invalid {
-    border: 3px solid red;
+    border-color: red;
 }
 
 .form-create-category input:valid {
-    border: 3px solid green;
+    border-color: green;
 }
 
 #save-Button-category {
-    background-color: #4CAF50;
+    background-color: var(--success);
     color: white;
     border: none;
     padding: 10px 30px;
@@ -530,15 +610,16 @@ footer {
     font-size: 16px;
     cursor: pointer;
     margin-top: 10px;
+    transition: background-color 0.2s ease;
 }
 
 #save-Button-category:hover {
-    transform: scale(1.05);
+    background-color: var(--success-hover);
 }
 
-
+#backToHome,
 #back-button-category {
-    background-color: #9b111e;
+    background-color: var(--danger);
     color: white;
     border: none;
     padding: 10px 30px;
@@ -547,9 +628,49 @@ footer {
     cursor: pointer;
     display: block;
     margin: 20px auto;
+    transition: background-color 0.2s ease;
 }
 
+#backToHome:hover,
 #back-button-category:hover {
-    transform: scale(1.05);
+    background-color: var(--danger-hover);
 }
 
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #4c9ffe;
+    outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+    #logged-in-site {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+    }
+
+    .categories-container {
+        width: 100%;
+    }
+
+    .WelcomeSign {
+        font-size: 36px;
+    }
+}
+
+@media (max-width: 600px) {
+    .form-create form {
+        grid-template-columns: 1fr;
+    }
+
+    #product-description,
+    #product-image,
+    #save-Button {
+        grid-column: auto;
+    }
+
+    .Willkommensgruss {
+        font-size: 30px;
+    }
+}
